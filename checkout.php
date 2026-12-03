@@ -1,10 +1,8 @@
-
 <?php
-require_once 'db.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $conn->query("DELETE FROM cartitems");
-}
+require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/controllers/CartController.php';
 
-header("Location: index.php");
-exit;
+$controller = new CartController($conn);
+
+$controller->checkout();
